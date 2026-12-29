@@ -1,6 +1,7 @@
 // HIER PRODUKTE ÄNDERN. preis in Euro. bild = Dateiname im Ordner "bilder".
 // partner: true = Hersteller fertigt auf Bestellung und liefert direkt an den Kunden.
 // groessen = Auswahl bei Kleidung.
+// ab18: true = Hinweis, dass nur Erwachsene kaufen dürfen.
 // grund = Grundpreis, Pflicht bei Ware nach Gewicht oder Volumen.
 const KATEGORIEN = [
   { id: 'souvenirs', name: 'Souvenirs', bild: 'tasse' },
@@ -18,6 +19,13 @@ const PRODUKTE = [
   { id: 'hirschbecher', name: 'Becher Hirsch, dunkelgrün', kat: 'unterwegs', preis: 24.9, partner: true, bild: 'emaille', text: 'Dunkelgrüner Becher mit hellem Hirschkopf für Hütte und Lagerfeuer.' },
   { id: 'trinkflasche', name: 'Trinkflasche Hirsch', kat: 'unterwegs', preis: 34.9, partner: true, bild: 'flasche', text: 'Dunkelgrüne Flasche mit Hirschkopf für Wanderung, Arbeit und Ausflug.' },
   { id: 'kuckucksuhr', name: 'Kuckucksuhr', kat: 'handwerk', preis: 189, bild: 'uhr', text: 'Der Klassiker aus dem Schwarzwald, mit geschnitztem Häuschen und Zifferblatt mit römischen Zahlen.' },
+  { id: 'magnet', name: 'Magnet mit Logo', kat: 'souvenirs', preis: 6.9, bild: 'magnet', text: 'Runder Kühlschrankmagnet mit dem Hirsch-Logo.' },
+  { id: 'postkarten', name: 'Postkarten-Set, 6 Stück', kat: 'souvenirs', preis: 8.9, bild: 'postkarten', text: 'Sechs Karten mit unseren Schwarzwald-Motiven zum Verschicken oder Aufhängen.' },
+  { id: 'bollenhut', name: 'Bollenhut', kat: 'souvenirs', preis: 39.9, bild: 'bollenhut', text: 'Der Hut mit den roten Wollkugeln, eines der bekanntesten Zeichen des Schwarzwalds.' },
+  { id: 'bollenhut-anhaenger', name: 'Schlüsselanhänger Bollenhut', kat: 'souvenirs', preis: 9.9, bild: 'bollenhut-anhaenger', text: 'Der Bollenhut im Kleinformat für Schlüssel oder Tasche.' },
+  { id: 'kirschtorte', name: 'Kirschtorte im Glas', kat: 'genuss', preis: 12.9, grund: '300 g, 43,00 € / kg', bild: 'kirschtorte', text: 'Der Schwarzwälder Klassiker im Glas, zum Verschenken oder Selbstessen.' },
+  { id: 'schinken', name: 'Schwarzwälder Schinken', kat: 'genuss', preis: 14.9, grund: '400 g, 37,25 € / kg', bild: 'schinken', text: 'Geräucherter Schinken am Stück für die Vesper.' },
+  { id: 'kirschwasser', name: 'Kirschwasser', kat: 'genuss', preis: 24.9, grund: '0,5 l, 49,80 € / l, 40 % vol', ab18: true, bild: 'kirschwasser', text: 'Klarer Obstbrand aus Kirschen.' },
   { id: 'holzherz', name: 'Holzherz mit Hirsch', kat: 'handwerk', preis: 34.9, bild: 'herz', text: 'Herz aus Holz mit Hirschmotiv und Baumrinde am Rand. Jede Maserung sieht anders aus.' },
   { id: 'schwarzwald-kiste', name: 'Schwarzwald-Kiste', kat: 'genuss', preis: 59.9, bild: 'kiste', text: 'Eine Auswahl regionaler Produkte zum Verschenken oder Selbstgenießen. Den genauen Inhalt legt ihr noch fest.' },
   { id: 'anhaenger', name: 'Schlüsselanhänger Herz', kat: 'souvenirs', preis: 9.9, bild: 'anhaenger', text: 'Kleines Holzherz mit Hirsch am Metallring. Ein Andenken für jeden Tag.' },
