@@ -1,18 +1,22 @@
 // HIER PRODUKTE ÄNDERN. preis in Euro. bild = Dateiname im Ordner "bilder".
 // partner: true = Hersteller fertigt auf Bestellung und liefert direkt an den Kunden.
+// groessen = Auswahl bei Kleidung.
 // grund = Grundpreis, Pflicht bei Ware nach Gewicht oder Volumen.
 const KATEGORIEN = [
   { id: 'souvenirs', name: 'Souvenirs', bild: 'tasse' },
   { id: 'handwerk', name: 'Handwerk', bild: 'herz' },
   { id: 'genuss', name: 'Genuss', bild: 'wurst' },
-  { id: 'unterwegs', name: 'Unterwegs', bild: 'rucksack' },
+  { id: 'unterwegs', name: 'Kleidung und Unterwegs', bild: 'rucksack' },
 ];
 const PRODUKTE = [
+  { id: 'tshirt', name: 'T-Shirt mit Logo', kat: 'unterwegs', preis: 29.9, partner: true, groessen: ['S', 'M', 'L', 'XL', 'XXL'], bild: 'tshirt', text: 'Schwarzes T-Shirt mit dem Logo von McLellan & Bauer.' },
+  { id: 'hoodie', name: 'Hoodie mit Logo', kat: 'unterwegs', preis: 59.9, partner: true, groessen: ['S', 'M', 'L', 'XL', 'XXL'], bild: 'hoodie', text: 'Schwarzer Kapuzenpullover mit dem Hirsch-Logo. Das Bild zeigt das Druckmotiv.' },
   { id: 'hirschtasse', name: 'Tasse Hirsch und Tannen', kat: 'souvenirs', preis: 19.9, partner: true, bild: 'tasse', text: 'Helle Tasse mit dunkelgrünem Tannenwald und Hirsch. Für den ersten Kaffee am Morgen.' },
-  { id: 'trinkflasche', name: 'Trinkflasche Hirsch', kat: 'unterwegs', preis: 34.9, partner: true, bild: 'flasche', text: 'Dunkelgrüne Flasche mit Hirschkopf für Wanderung, Arbeit und Ausflug.' },
-  { id: 'hirschbecher', name: 'Becher Hirsch, dunkelgrün', kat: 'unterwegs', preis: 24.9, partner: true, bild: 'emaille', text: 'Dunkelgrüner Becher mit hellem Hirschkopf für Hütte und Lagerfeuer.' },
-  { id: 'tragetasche', name: 'Stofftasche mit Logo', kat: 'souvenirs', preis: 19.9, partner: true, bild: 'tasche', text: 'Helle Stofftasche mit dem Logo von McLellan & Bauer.' },
+  { id: 'sticker', name: 'Sticker-Set, 3 Stück', kat: 'souvenirs', preis: 6.9, partner: true, bild: 'sticker', text: 'Drei runde Aufkleber mit dem Hirsch-Logo, zum Beispiel für Laptop, Auto oder Rucksack.' },
   { id: 'kappe', name: 'Kappe mit Logo', kat: 'unterwegs', preis: 29.9, partner: true, bild: 'kappe', text: 'Schwarze Kappe mit Logo auf der Rückseite.' },
+  { id: 'tragetasche', name: 'Stofftasche mit Logo', kat: 'souvenirs', preis: 19.9, partner: true, bild: 'tasche', text: 'Helle Stofftasche mit dem Logo von McLellan & Bauer.' },
+  { id: 'hirschbecher', name: 'Becher Hirsch, dunkelgrün', kat: 'unterwegs', preis: 24.9, partner: true, bild: 'emaille', text: 'Dunkelgrüner Becher mit hellem Hirschkopf für Hütte und Lagerfeuer.' },
+  { id: 'trinkflasche', name: 'Trinkflasche Hirsch', kat: 'unterwegs', preis: 34.9, partner: true, bild: 'flasche', text: 'Dunkelgrüne Flasche mit Hirschkopf für Wanderung, Arbeit und Ausflug.' },
   { id: 'kuckucksuhr', name: 'Kuckucksuhr', kat: 'handwerk', preis: 189, bild: 'uhr', text: 'Der Klassiker aus dem Schwarzwald, mit geschnitztem Häuschen und Zifferblatt mit römischen Zahlen.' },
   { id: 'holzherz', name: 'Holzherz mit Hirsch', kat: 'handwerk', preis: 34.9, bild: 'herz', text: 'Herz aus Holz mit Hirschmotiv und Baumrinde am Rand. Jede Maserung sieht anders aus.' },
   { id: 'schwarzwald-kiste', name: 'Schwarzwald-Kiste', kat: 'genuss', preis: 59.9, bild: 'kiste', text: 'Eine Auswahl regionaler Produkte zum Verschenken oder Selbstgenießen. Den genauen Inhalt legt ihr noch fest.' },
