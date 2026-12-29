@@ -20,7 +20,7 @@ const PRODUKTE = [
   { id: 'hirschbecher', name: 'Becher Hirsch, dunkelgrün', kat: 'unterwegs', preis: 24.9, partner: true, bild: 'emaille', text: 'Dunkelgrüner Becher mit hellem Hirschkopf für Hütte und Lagerfeuer.' },
   { id: 'trinkflasche', name: 'Trinkflasche Hirsch', kat: 'unterwegs', preis: 34.9, partner: true, bild: 'flasche', text: 'Dunkelgrüne Flasche mit Hirschkopf für Wanderung, Arbeit und Ausflug.' },
   { id: 'sonnenbrille', name: 'Hirsch-Sonnenbrille', kat: 'besonderes', preis: 24.9, bild: 'sonnenbrille', text: 'Schwarze Brille mit grün verspiegelten Gläsern, wie sie unser Hirsch im Logo trägt. Das Bild zeigt das Vorbild.' },
-  { id: 'luft', name: 'Schwarzwaldluft in der Dose', kat: 'besonderes', preis: 12.9, bild: 'luft', text: 'Eine verschlossene Dose voller Waldluft. Kein Nutzen, viel Heimweh: ein Scherzgeschenk für alle, die weggezogen sind.' },
+  { id: 'luft', name: 'Schwarzwaldluft in der Dose', kat: 'besonderes', preis: 12.9, bild: 'luft', text: 'Eine verschlossene Dose voller Waldluft. Kein Nutzen, viel Heimweh: ein Scherzgeschenk für alle, die weggezogen sind. Das Bild zeigt unseren Entwurf.' },
   { id: 'graffitiuhr', name: 'Neon-Kuckucksuhr', kat: 'besonderes', preis: 149, bild: 'graffitiuhr', text: 'Tradition trifft Straßenkunst: Kuckucksuhr in Schwarz mit neongrünen Pinselstrichen.' },
   { id: 'moosbild', name: 'Hirsch aus Moos', kat: 'besonderes', preis: 69, bild: 'moosbild', text: 'Wandbild mit Hirschkopf aus konserviertem Moos. Ein Stück Wald fürs Wohnzimmer, ganz ohne Gießen.' },
   { id: 'steckhirsch', name: 'Hirschkopf zum Stecken', kat: 'besonderes', preis: 49, bild: 'steckhirsch', text: 'Trophäe ohne Jagd: ein Hirschkopf aus Holzplatten, den du selbst zusammensteckst und an die Wand hängst.' },
