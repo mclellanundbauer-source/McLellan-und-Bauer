@@ -2,7 +2,7 @@
 
 ![Banner von McLellan & Bauer](bilder/banner.jpg)
 
-Entwurf für den Onlineshop von McLellan & Bauer: Souvenirs, Kleidung und Außergewöhnliches rund um den Schwarzwald.
+Entwurf für den Onlineshop von McLellan & Bauer: Souvenirs, Handwerk und Genuss aus dem Schwarzwald.
 
 > **Shop im Aufbau:** Produkte und Preise sind Beispiele. Bestellen ist noch nicht möglich.
 

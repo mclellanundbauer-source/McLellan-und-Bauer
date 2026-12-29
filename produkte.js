@@ -2,10 +2,12 @@
 // partner: true = Hersteller fertigt auf Bestellung und liefert direkt an den Kunden.
 // groessen = Auswahl bei Kleidung.
 // ab18: true = Hinweis, dass nur Erwachsene kaufen dürfen.
+// ausverkauft: true = wird angezeigt, kann aber nicht in den Warenkorb.
 // grund = Grundpreis, Pflicht bei Ware nach Gewicht oder Volumen.
 const KATEGORIEN = [
   { id: 'besonderes', name: 'Außergewöhnliches', bild: 'sonnenbrille' },
   { id: 'souvenirs', name: 'Souvenirs', bild: 'postkarten' },
+  { id: 'genuss', name: 'Genuss', bild: 'wurst' },
   { id: 'unterwegs', name: 'Kleidung', bild: 'hoodie' },
 ];
 const PRODUKTE = [
@@ -26,5 +28,8 @@ const PRODUKTE = [
   { id: 'postkarten', name: 'Postkarten-Set, 6 Stück', kat: 'souvenirs', preis: 8.9, bild: 'postkarten', text: 'Sechs Karten mit unseren Schwarzwald-Motiven zum Verschicken oder Aufhängen.' },
   { id: 'bollenhut', name: 'Bollenhut', kat: 'souvenirs', preis: 39.9, bild: 'bollenhut', text: 'Der Hut mit den roten Wollkugeln, eines der bekanntesten Zeichen des Schwarzwalds.' },
   { id: 'bollenhut-anhaenger', name: 'Schlüsselanhänger Bollenhut', kat: 'souvenirs', preis: 9.9, bild: 'bollenhut-anhaenger', text: 'Der Bollenhut im Kleinformat für Schlüssel oder Tasche.' },
+  { id: 'kirschtorte', name: 'Kirschtorte im Glas', kat: 'genuss', preis: 12.9, ausverkauft: true, grund: '300 g, 43,00 € / kg', bild: 'kirschtorte', text: 'Der Schwarzwälder Klassiker im Glas, zum Verschenken oder Selbstessen.' },
+  { id: 'schinken', name: 'Schwarzwälder Schinken', kat: 'genuss', preis: 14.9, ausverkauft: true, grund: '400 g, 37,25 € / kg', bild: 'schinken', text: 'Geräucherter Schinken am Stück für die Vesper.' },
+  { id: 'kirschwasser', name: 'Kirschwasser', kat: 'genuss', preis: 24.9, ausverkauft: true, grund: '0,5 l, 49,80 € / l, 40 % vol', ab18: true, bild: 'kirschwasser', text: 'Klarer Obstbrand aus Kirschen.' },
 ];
 const VERSAND = { kosten: 5.9, freiAb: 75 };
