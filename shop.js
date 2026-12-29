@@ -7,13 +7,13 @@ let korb = {}, kat = 'alle', timer;
 try { for (const [id, n] of Object.entries(JSON.parse(localStorage.getItem('mb-korb')) || {})) if (finde(id) && n > 0) korb[id] = Math.min(99, n | 0); } catch {}
 
 const RECHT = {
-  versand: ['Versand und Zahlung', `Im Entwurf sind ${euro(VERSAND.kosten)} Versand innerhalb Deutschlands eingestellt, ab ${euro(VERSAND.freiAb)} Warenwert versandkostenfrei. Lieferzeiten, Lieferländer und Zahlungsarten kommen noch dazu.`],
+  versand: ['Versand und Zahlung', `Im Entwurf sind ${euro(VERSAND.kosten)} Versand innerhalb Deutschlands eingestellt, ab ${euro(VERSAND.freiAb)} Warenwert versandkostenfrei. Einige Artikel fertigt ein Hersteller auf Bestellung und liefert sie direkt zu dir. Deshalb kann eine Bestellung in mehreren Paketen ankommen. Lieferzeiten, Lieferländer und Zahlungsarten kommen noch dazu.`],
   widerruf: ['Widerrufsrecht', 'Hier steht später die Widerrufsbelehrung mit Muster-Widerrufsformular.'],
   'vertrag-widerrufen': ['Vertrag widerrufen', 'Hier können Kunden später ihre Bestellung online widerrufen. Die Funktion wird zusammen mit dem Bestellsystem eingerichtet.'],
   impressum: ['Impressum', 'McLellan &amp; Bauer<br>Steven McLellan und Thimm Bauer<br><span class="leer">Rechtsform ergänzen</span><br><span class="leer">Anschrift folgt noch</span></p><p>E-Mail: <a href="mailto:www.McLellan.und.Bauer@gmail.com">www.McLellan.und.Bauer@gmail.com</a><br>Telefon: <a href="tel:+41779574347">+41 77 957 43 47</a>'],
   agb: ['AGB', 'Hier stehen später die Allgemeinen Geschäftsbedingungen.'],
 };
-const karte = p => `<article class="p"><a href="#p-${p.id}" tabindex="-1" aria-hidden="true"><img src="bilder/${p.bild}.jpg" alt="" loading="lazy"></a><div><h3><a href="#p-${p.id}">${esc(p.name)}</a></h3><p class="preis">${euro(p.preis)}${p.grund ? `<small>${esc(p.grund)}</small>` : ''}</p><button class="knopf" data-rein="${p.id}" aria-label="${esc(p.name)} in den Warenkorb">In den Warenkorb</button></div></article>`;
+const karte = p => `<article class="p"><a href="#p-${p.id}" tabindex="-1" aria-hidden="true"><img src="bilder/${p.bild}.jpg" alt="" loading="lazy"></a><div><h3><a href="#p-${p.id}">${esc(p.name)}</a></h3><p class="preis">${euro(p.preis)}${p.grund ? `<small>${esc(p.grund)}</small>` : ''}</p>${p.partner ? '<p class="direkt">Direkt vom Hersteller geliefert</p>' : ''}<button class="knopf" data-rein="${p.id}" aria-label="${esc(p.name)} in den Warenkorb">In den Warenkorb</button></div></article>`;
 
 function liste() {
   $('filter').innerHTML = [{ id: 'alle', name: 'Alle' }, ...KATEGORIEN].map(k => `<button class="knopf" data-kat="${k.id}" aria-pressed="${k.id === kat}">${esc(k.name)}</button>`).join('');
@@ -24,7 +24,7 @@ function zeige() {
   let v = h;
   if (h.startsWith('p-') && finde(h.slice(2))) {
     const p = finde(h.slice(2)); v = 'produkt';
-    $('detail').innerHTML = `<a class="zurueck" href="#shop">Zurück zum Shop</a><div class="zwei"><img src="bilder/${p.bild}.jpg" alt="${esc(p.name)}"><div><h1>${esc(p.name)}</h1><p>${esc(p.text)}</p><p class="preis">${euro(p.preis)}<small>${p.grund ? esc(p.grund) + '. ' : ''}inkl. MwSt., zzgl. <a href="#versand">Versand</a></small></p><button class="knopf voll" data-rein="${p.id}">In den Warenkorb</button></div></div>`;
+    $('detail').innerHTML = `<a class="zurueck" href="#shop">Zurück zum Shop</a><div class="zwei"><img src="bilder/${p.bild}.jpg" alt="${esc(p.name)}"><div><h1>${esc(p.name)}</h1><p>${esc(p.text)}</p>${p.partner ? '<p class="direkt">Wird auf Bestellung gefertigt und vom Hersteller direkt zu dir geliefert. Verkäufer und Ansprechpartner sind wir, McLellan &amp; Bauer.</p>' : ''}<p class="preis">${euro(p.preis)}<small>${p.grund ? esc(p.grund) + '. ' : ''}inkl. MwSt., zzgl. <a href="#versand">Versand</a></small></p><button class="knopf voll" data-rein="${p.id}">In den Warenkorb</button></div></div>`;
   } else if (h.startsWith('shop-') && KATEGORIEN.some(k => k.id === h.slice(5))) { kat = h.slice(5); v = 'shop'; liste(); }
   else if (h === 'shop') { kat = 'alle'; liste(); }
   else if (RECHT[h]) { v = 'recht'; $('recht').innerHTML = `<h1>${RECHT[h][0]}</h1><p>${RECHT[h][1]}</p><p class="notiz">Platzhalter: vor dem Start durch geprüfte Angaben ersetzen.</p>`; }

@@ -34,6 +34,7 @@ nav{display:flex;margin-left:auto}nav a{color:#fff;text-decoration:none;font-wei
 .p img{width:100%;aspect-ratio:4/3;object-fit:cover}.p>div{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .p h3 a{color:#fff;text-decoration:none}.p h3 a:hover{color:var(--neon)}
 .preis{font-weight:700;font-size:21px;margin:auto 0 0}.preis small{display:block;font-weight:400;font-size:14px;color:var(--leise)}
+.direkt{margin:0;font-size:15px;line-height:1.35;color:var(--neon)}#detail .direkt{font-size:17px;line-height:1.5;margin-bottom:16px}
 .klein{font-size:15px;color:var(--leise)}
 .gruen{background:var(--neon);color:var(--dunkel)}
 .pfeil{width:44px;height:44px;border-radius:50%;border:2px solid currentColor;background:none;font-size:24px;line-height:1;margin-left:8px}
