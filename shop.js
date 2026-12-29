@@ -5,7 +5,8 @@ const euro = n => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR'
 // Schlüssel im Warenkorb: "id" oder bei Kleidung "id|Größe"
 const finde = k => { const [id, g] = k.split('|'); const p = PRODUKTE.find(p => p.id === id); return p && !p.ausverkauft && !p.anfrage && (p.groessen ? p.groessen.includes(g) : !g) ? { ...p, id: k, name: g ? `${p.name}, Größe ${g}` : p.name } : null; };
 const produkt = id => PRODUKTE.find(p => p.id === id);
-let korb = {}, kat = 'alle', timer;
+let korb = {}, kat = 'alle', timer, geschenk = false;
+try { geschenk = localStorage.getItem('mb-geschenk') === 'ja'; } catch {}
 try { for (const [id, n] of Object.entries(JSON.parse(localStorage.getItem('mb-korb')) || {})) if (finde(id) && n > 0) korb[id] = Math.min(99, n | 0); } catch {}
 
 const RECHT = {
@@ -48,9 +49,9 @@ function zeichneKorb() {
   const z = Object.entries(korb).map(([id, n]) => [finde(id), n]);
   $('anzahl').textContent = z.reduce((s, [, n]) => s + n, 0);
   const w = z.reduce((s, [p, n]) => s + p.preis * n, 0), v = w >= VERSAND.freiAb ? 0 : VERSAND.kosten;
-  $('inhalt').innerHTML = z.length ? z.map(([p, n]) => `<div class="zeile"><img src="bilder/${p.bild}.jpg" alt=""><div><b>${esc(p.name)}</b><div class="menge"><button class="pfeil" data-m="${p.id}" data-d="-1" aria-label="${esc(p.name)}: weniger">−</button><span>${n}</span><button class="pfeil" data-m="${p.id}" data-d="1" aria-label="${esc(p.name)}: mehr">+</button></div></div><b>${euro(p.preis * n)}</b></div>`).join('') +
+  $('inhalt').innerHTML = z.length ? z.map(([p, n]) => `<div class="zeile"><img src="bilder/${p.bild}.jpg" alt=""><div><b>${esc(p.name)}</b><div class="menge"><button class="pfeil" data-m="${p.id}" data-d="-1" aria-label="${esc(p.name)}: weniger">−</button><span>${n}</span><button class="pfeil" data-m="${p.id}" data-d="1" aria-label="${esc(p.name)}: mehr">+</button></div></div><b>${euro(p.preis * n)}</b></div>`).join('') + (geschenk ? `<div class="zeile"><img src="bilder/${GESCHENK.bild}.jpg" alt=""><div><b>${GESCHENK.name}</b><p class="klein">Dein Geschenk aus dem Schwarzwald-Quiz</p></div><b>${euro(0)}</b></div>` : '') +
     `<p class="summe"><span>Zwischensumme</span><span>${euro(w)}</span></p><p class="summe"><span>Versand</span><span>${v ? euro(v) : 'kostenlos'}</span></p><p class="summe gesamt"><span>Gesamt</span><span>${euro(w + v)}</span></p><p class="klein">inkl. MwSt.</p><button class="knopf voll" id="kasse">Zur Kasse</button><p id="hinweis" class="notiz" role="status" hidden style="margin-top:16px">Das ist ein Entwurf: Bezahlung und Bestellung sind noch nicht angeschlossen. Es wurde nichts bestellt.</p>`
-    : '<p>Noch ist nichts drin.</p><a class="knopf voll" href="#shop" id="stoebern">Im Shop stöbern</a>';
+    : `<p>Noch ist nichts drin.</p>${geschenk ? `<p><b>${GESCHENK.name}</b> aus dem Quiz warten auf dich. Sie kommen bei deinem nächsten Kauf dazu.</p>` : ''}<a class="knopf voll" href="#shop" id="stoebern">Im Shop stöbern</a>`;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('button,a'); if (!b) return;
@@ -81,6 +82,7 @@ $('motive').onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]
 const gross = an => { document.documentElement.classList.toggle('gross', an); $('gross').setAttribute('aria-pressed', an); };
 try { gross(localStorage.getItem('mb-schrift') === 'gross'); } catch {}
 $('gross').onclick = () => { const an = !document.documentElement.classList.contains('gross'); gross(an); try { an ? localStorage.setItem('mb-schrift', 'gross') : localStorage.removeItem('mb-schrift'); } catch {} };
+addEventListener('mb-geschenk', () => { geschenk = true; try { localStorage.setItem('mb-geschenk', 'ja'); } catch {} zeichneKorb(); });
 addEventListener('hashchange', zeige);
 zeichneKorb(); zeige();
 }

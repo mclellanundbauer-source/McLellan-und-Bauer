@@ -42,4 +42,7 @@ const PRODUKTE = [
   { id: 'schinken', name: 'Schwarzwälder Schinken', kat: 'genuss', preis: 14.9, ausverkauft: true, grund: '400 g, 37,25 € / kg', bild: 'schinken', text: 'Geräucherter Schinken am Stück für die Vesper.' },
   { id: 'kirschwasser', name: 'Kirschwasser', kat: 'genuss', preis: 24.9, ausverkauft: true, grund: '0,5 l, 49,80 € / l, 40 % vol', ab18: true, bild: 'kirschwasser', text: 'Klarer Obstbrand aus Kirschen.' },
 ];
+// Geschenk für alle, die im Quiz jede Frage beantwortet haben (auch falsche Antworten zählen)
+const GESCHENK = { name: '3 Sticker gratis', bild: 'sticker' };
+
 const VERSAND = { kosten: 5.9, freiAb: 75 };

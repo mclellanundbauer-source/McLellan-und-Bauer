@@ -7,6 +7,16 @@ const FRAGEN = [
   ['Wer trägt nach altem Brauch den Bollenhut mit roten Bollen?', ['Unverheiratete Frauen', 'Verheiratete Frauen', 'Der Bürgermeister'], 'Verheiratete Frauen tragen schwarze Bollen.'],
   ['Wie heißt der größte natürliche See im Schwarzwald?', ['Titisee', 'Mummelsee', 'Bodensee'], 'Ein Gletscher vom Feldberg hat ihn geformt.'],
   ['Wie viele Bollen hat ein Bollenhut?', ['14', '7', '30'], 'Zu sehen sind nur 11. Die anderen drei liegen darunter.'],
+  ['Woher soll der Schwarzwald seinen Namen haben?', ['Von den dichten, dunklen Tannen', 'Von schwarzer Erde', 'Von schwarzen Schafen'], 'Die Römer sollen ihn „Silva nigra“ genannt haben, das heißt schwarzer Wald.'],
+  ['Was passiert nach der Sage, wenn du in ein Freiburger Bächle trittst?', ['Du heiratest jemanden aus Freiburg', 'Du hast sieben Jahre Pech', 'Du wirst Bürgermeister'], 'Die Bächle sind kleine Wasserläufe in der Freiburger Altstadt.'],
+  ['Wer wohnt nach alten Sagen im Mummelsee?', ['Nixen', 'Drachen', 'Piraten'], 'Bei Vollmond sollen sie aus dem Wasser kommen und tanzen.'],
+  ['Welcher große, seltene Vogel lebt noch im Schwarzwald?', ['Der Auerhahn', 'Der Pinguin', 'Der Pelikan'], 'Er braucht ruhige Bergwälder. Der Schwarzwald ist einer seiner letzten Rückzugsorte in Deutschland.'],
+  ['Wo rauscht das Wasser über sieben Stufen 163 Meter in die Tiefe?', ['In Triberg', 'In Freiburg', 'In Baden-Baden'], 'Die Triberger Wasserfälle werden vom Fluss Gutach gespeist.'],
+  ['Wohin brachten Flößer früher viele Schwarzwälder Baumstämme?', ['Nach Holland', 'Nach Italien', 'Nach Island'], 'Die Stämme schwammen als Floß den Rhein hinunter. Die Reise dauerte oft Monate.'],
+  ['Was bekommt Peter Munk im Märchen „Das kalte Herz“ statt seines Herzens?', ['Einen Stein', 'Einen Tannenzapfen', 'Eine Kuckucksuhr'], 'Das Schwarzwald-Märchen schrieb Wilhelm Hauff.'],
+  ['Wodurch bekommt Schwarzwälder Schinken seinen besonderen Geschmack?', ['Durch Rauch', 'Durch Honig', 'Durch Schokolade'], 'Er wird kalt geräuchert, nach alter Tradition mit Tannenholz.'],
+  ['Welches Obst gehört in die Schwarzwälder Torte?', ['Kirschen', 'Bananen', 'Ananas'], 'Dazu kommen Sahne, Schokolade und in der Version für Erwachsene Kirschwasser.'],
+  ['Seit wann gibt es den Nationalpark Schwarzwald?', ['Seit 2014', 'Seit 1914', 'Seit 1814'], 'Er war der erste Nationalpark in Baden-Württemberg.'],
 ];
 const KARTEN = [['uhr', 'Kuckucksuhr'], ['krone', 'Krone'], ['herz', 'Holzherz'], ['sonnenbrille', 'Hirsch mit Sonnenbrille'], ['rucksack', 'Rucksack'], ['tasse', 'Tasse'], ['hut', 'Hut'], ['kappe', 'Wanderer mit Kappe']];
 
@@ -19,8 +29,9 @@ function frage() {
   $('quiz').innerHTML = `<p class="klein">Frage ${nr + 1} von ${FRAGEN.length}</p><h3 id="qf" tabindex="-1">${f}</h3><div class="antworten">${mische(a).map(x => `<button class="knopf" data-antwort="${x}">${x}</button>`).join('')}</div><div id="qe" role="status"></div>`;
 }
 function ende() {
+  dispatchEvent(new Event('mb-geschenk'));
   const n = FRAGEN.length;
-  $('quiz').innerHTML = `<h3 id="qf" tabindex="-1">${punkte} von ${n} richtig</h3><p>${punkte === n ? 'Volltreffer! Dir macht im Blackforst keiner was vor.' : punkte >= n / 2 ? 'Stark! Du kennst dich im Blackforst gut aus.' : 'Macht nichts, jetzt bist du im Blackforst schlauer.'}</p><button class="knopf voll" id="qneu">Noch einmal spielen</button>`;
+  $('quiz').innerHTML = `<h3 id="qf" tabindex="-1">${punkte} von ${n} richtig</h3><p>${punkte === n ? 'Volltreffer! Dir macht im Blackforst keiner was vor.' : punkte >= n / 2 ? 'Stark! Du kennst dich im Blackforst gut aus.' : 'Macht nichts, jetzt bist du im Blackforst schlauer.'}</p><div class="gewinn"><img src="bilder/${GESCHENK.bild}.jpg" alt=""><p><b>Du bekommst ${GESCHENK.name}!</b> Wir legen sie bei deinem nächsten Kauf dazu. Sie stehen schon in deinem Warenkorb.</p></div><button class="knopf voll" id="qneu">Noch einmal spielen</button>`;
 }
 $('quiz').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
