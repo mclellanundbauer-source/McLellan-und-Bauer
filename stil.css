@@ -45,7 +45,7 @@ nav{display:flex;margin-left:auto}nav a{color:#fff;text-decoration:none;font-wei
 dl{display:grid;grid-template-columns:auto 1fr;gap:12px 24px;font-size:19px}dt{font-weight:700}dd{margin:0}
 .zurueck{display:inline-block;padding:10px 0;margin-bottom:8px}
 #detail .preis{font-size:32px;margin:0 0 20px}
-.text{min-height:50vh}
+.text{min-height:50vh}.lang h2{font-size:28px;margin-top:36px}.lang ul{max-width:62ch;padding-left:22px}.lang li{margin-bottom:6px}.lang .notiz{max-width:62ch}.kasten{max-width:62ch;border:2px solid var(--neon);border-radius:6px;padding:16px 18px}.kasten h3{margin-bottom:8px}.kasten p{margin:0}
 footer{background:#000;border-top:3px solid var(--neon)}footer .band{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;padding-block:36px}.pinsel{font-size:28px}.links{display:grid;align-content:start}.links a{color:#fff;padding:9px 0}
 dialog{margin:0 0 0 auto;width:min(440px,100vw);max-width:none;height:100dvh;max-height:none;border:0;border-left:3px solid var(--neon);background:var(--bg);color:var(--ink);padding:20px;overflow-y:auto}dialog::backdrop{background:#000b}
 .zeile{display:grid;grid-template-columns:76px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid #35402b}.zeile img{width:76px;height:64px;object-fit:cover;border-radius:4px}

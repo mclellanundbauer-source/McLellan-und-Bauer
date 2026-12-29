@@ -11,7 +11,6 @@ const RECHT = {
   widerruf: ['Widerrufsrecht', 'Hier steht später die Widerrufsbelehrung mit Muster-Widerrufsformular.'],
   'vertrag-widerrufen': ['Vertrag widerrufen', 'Hier können Kunden später ihre Bestellung online widerrufen. Die Funktion wird zusammen mit dem Bestellsystem eingerichtet.'],
   impressum: ['Impressum', 'Hier stehen später Name, Anschrift, E-Mail, Telefon und weitere Pflichtangaben des Betreibers.'],
-  datenschutz: ['Datenschutz', 'Hier steht später die Datenschutzerklärung.'],
   agb: ['AGB', 'Hier stehen später die Allgemeinen Geschäftsbedingungen.'],
 };
 const karte = p => `<article class="p"><a href="#p-${p.id}" tabindex="-1" aria-hidden="true"><img src="bilder/${p.bild}.jpg" alt="" loading="lazy"></a><div><h3><a href="#p-${p.id}">${esc(p.name)}</a></h3><p class="preis">${euro(p.preis)}${p.grund ? `<small>${esc(p.grund)}</small>` : ''}</p><button class="knopf" data-rein="${p.id}" aria-label="${esc(p.name)} in den Warenkorb">In den Warenkorb</button></div></article>`;
@@ -36,7 +35,7 @@ function zeige() {
   scrollTo(0, 0);
 }
 function zeichneKorb() {
-  try { localStorage.setItem('mb-korb', JSON.stringify(korb)); } catch {}
+  try { Object.keys(korb).length ? localStorage.setItem('mb-korb', JSON.stringify(korb)) : localStorage.removeItem('mb-korb'); } catch {}
   const z = Object.entries(korb).map(([id, n]) => [finde(id), n]);
   $('anzahl').textContent = z.reduce((s, [, n]) => s + n, 0);
   const w = z.reduce((s, [p, n]) => s + p.preis * n, 0), v = w >= VERSAND.freiAb ? 0 : VERSAND.kosten;
