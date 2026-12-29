@@ -37,7 +37,6 @@ nav{display:flex;margin-left:auto}nav a{color:#fff;text-decoration:none;font-wei
 .gross main,.gross footer,.gross #inhalt{zoom:1.2}
 .oben{align-items:start}.auftakt{font-size:21px;font-weight:600}.geschichte{padding-top:0;display:grid;gap:clamp(36px,5vw,64px)}.geschichte .zwei:nth-child(odd)>img{order:-1}
 .merksatz{font:clamp(26px,3.4vw,34px)/1.25 Kaushan,cursive;color:var(--neon);margin:28px 0;max-width:24em}
-.logobilder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-bottom:20px}.logobilder figure{margin:0;background:var(--flaeche);border-radius:8px;overflow:hidden}.logobilder img{width:100%;aspect-ratio:1;object-fit:cover}.logobilder figcaption{padding:12px 14px;font-weight:600;line-height:1.3}
 .schluss h2{margin-bottom:8px}.schluss p{font-size:20px;font-weight:600}.schluss .knopf{background:var(--dunkel);border-color:var(--dunkel)}
 .kopf{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}.kopf h2{margin:0}.kopf>div{flex:none}
 .gitter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-bottom:24px}
@@ -73,4 +72,3 @@ dialog{margin:0 0 0 auto;width:min(440px,100vw);max-width:none;height:100dvh;max
 @media(max-width:640px){.hero img{max-height:none;min-height:0}.zwei,footer .band{grid-template-columns:minmax(0,1fr)}.geschichte .zwei>img{order:-1}.p>div{padding:12px}.p .knopf{padding:8px;white-space:normal;line-height:1.2}.kacheln a{font-size:clamp(16px,4.6vw,20px)}.kacheln span{padding:10px 12px 14px}.intro .knopf{width:100%}}
 @media(max-width:800px){.spielfeld{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.gross .gitter,.gross .kacheln{grid-template-columns:minmax(0,1fr)}.spielen .knopf{width:100%}}
-@media(max-width:760px){.logobilder{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
