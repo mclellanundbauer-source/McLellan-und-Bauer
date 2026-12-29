@@ -21,6 +21,7 @@ const karte = p => `<article class="p${p.ausverkauft ? ' weg' : ''}"><a href="#p
 
 function liste() {
   $('filter').innerHTML = [{ id: 'alle', name: 'Alle' }, ...KATEGORIEN].map(k => `<button class="knopf" data-kat="${k.id}" aria-pressed="${k.id === kat}">${esc(k.name)}</button>`).join('');
+  const info = KATEGORIEN.find(k => k.id === kat)?.info; $('katinfo').textContent = info || ''; $('katinfo').hidden = !info;
   $('alle').innerHTML = PRODUKTE.filter(p => kat === 'alle' || p.kat === kat).map(karte).join('');
 }
 function zeige() {
@@ -65,7 +66,7 @@ document.addEventListener('click', e => {
 $('korbknopf').onclick = () => { zeichneKorb(); $('korb').showModal(); };
 $('zu').onclick = () => $('korb').close();
 $('korb').onclick = e => { if (e.target === $('korb')) $('korb').close(); };
-$('kats').innerHTML = KATEGORIEN.map(k => `<a href="#shop-${k.id}"><img src="bilder/${k.bild}.jpg" alt=""><span>${esc(k.name)}</span></a>`).join('');
+$('kats').innerHTML = KATEGORIEN.map(k => `<a href="#shop-${k.id}"><img src="bilder/${k.bild}.jpg" alt=""><span>${esc(k.name)}${k.info ? `<small>${esc(k.info)}</small>` : ''}</span></a>`).join('');
 $('auswahl').innerHTML = PRODUKTE.slice(0, 8).map(karte).join('');
 const ALT = ['Regionale Schätze. Echte Geschichten. Einzigartige Momente.', 'Aus eigener Hand mit Herz gemacht, hat McLellan und Bauer Qualität gebracht.', 'Unterwegs im Black Forest, die Tannen stehen dicht, ein echter Geheimtipp weist dir das Licht.', 'Echte Schätze aus der Region, McLellan und Bauer bringen’s auf den Thron!', 'Auf deiner Reise durch den Black Forest Naturpur, suchst du nach der echten regionalen Spur?', 'Suchst du das Besondere, frisch und lokal? Bei McLellan und Bauer hast du die Wahl!', 'Eigenes Handwerk, Geschmack ohne Reue, wir bleiben der Heimat und Qualität treue.', 'Nicht importiert, sondern selbst produziert! Bei McLellan und Bauer wird Qualität garantiert.'];
 $('motive').innerHTML = ALT.map((a, i) => `<img src="bilder/motiv-${i + 1}.jpg" alt="${esc(a)}">`).join('');
