@@ -4,6 +4,7 @@
 // ab18: true = Hinweis, dass nur Erwachsene kaufen dürfen.
 // grund = Grundpreis, Pflicht bei Ware nach Gewicht oder Volumen.
 const KATEGORIEN = [
+  { id: 'besonderes', name: 'Außergewöhnliches', bild: 'sonnenbrille' },
   { id: 'souvenirs', name: 'Souvenirs', bild: 'tasse' },
   { id: 'handwerk', name: 'Handwerk', bild: 'herz' },
   { id: 'genuss', name: 'Genuss', bild: 'wurst' },
@@ -18,6 +19,16 @@ const PRODUKTE = [
   { id: 'tragetasche', name: 'Stofftasche mit Logo', kat: 'souvenirs', preis: 19.9, partner: true, bild: 'tasche', text: 'Helle Stofftasche mit dem Logo von McLellan & Bauer.' },
   { id: 'hirschbecher', name: 'Becher Hirsch, dunkelgrün', kat: 'unterwegs', preis: 24.9, partner: true, bild: 'emaille', text: 'Dunkelgrüner Becher mit hellem Hirschkopf für Hütte und Lagerfeuer.' },
   { id: 'trinkflasche', name: 'Trinkflasche Hirsch', kat: 'unterwegs', preis: 34.9, partner: true, bild: 'flasche', text: 'Dunkelgrüne Flasche mit Hirschkopf für Wanderung, Arbeit und Ausflug.' },
+  { id: 'sonnenbrille', name: 'Hirsch-Sonnenbrille', kat: 'besonderes', preis: 24.9, bild: 'sonnenbrille', text: 'Schwarze Brille mit grün verspiegelten Gläsern, wie sie unser Hirsch im Logo trägt. Das Bild zeigt das Vorbild.' },
+  { id: 'luft', name: 'Schwarzwaldluft in der Dose', kat: 'besonderes', preis: 12.9, bild: 'luft', text: 'Eine verschlossene Dose voller Waldluft. Kein Nutzen, viel Heimweh: ein Scherzgeschenk für alle, die weggezogen sind.' },
+  { id: 'graffitiuhr', name: 'Neon-Kuckucksuhr', kat: 'besonderes', preis: 149, bild: 'graffitiuhr', text: 'Tradition trifft Straßenkunst: Kuckucksuhr in Schwarz mit neongrünen Pinselstrichen.' },
+  { id: 'moosbild', name: 'Hirsch aus Moos', kat: 'besonderes', preis: 69, bild: 'moosbild', text: 'Wandbild mit Hirschkopf aus konserviertem Moos. Ein Stück Wald fürs Wohnzimmer, ganz ohne Gießen.' },
+  { id: 'steckhirsch', name: 'Hirschkopf zum Stecken', kat: 'besonderes', preis: 49, bild: 'steckhirsch', text: 'Trophäe ohne Jagd: ein Hirschkopf aus Holzplatten, den du selbst zusammensteckst und an die Wand hängst.' },
+  { id: 'tanne', name: 'Zieh deine eigene Tanne', kat: 'besonderes', preis: 14.9, bild: 'tanne', text: 'Anzuchtset mit Samen, Erde und Topf. Mit etwas Geduld wächst dein eigener kleiner Schwarzwald.' },
+  { id: 'rubbelkarte', name: 'Schwarzwald-Karte zum Rubbeln', kat: 'besonderes', preis: 24.9, bild: 'rubbelkarte', text: 'Rubble frei, wo du schon warst: Gipfel, Seen, Täler und Orte im Schwarzwald.' },
+  { id: 'kerze', name: 'Duftkerze Tannenwald nach Regen', kat: 'besonderes', preis: 22.9, grund: '180 g, 127,22 € / kg', bild: 'kerze', text: 'Riecht nach nassem Waldboden, Harz und Tannennadeln.' },
+  { id: 'zapfen', name: 'Zapfen-Anzünder, 12 Stück', kat: 'besonderes', preis: 12.9, bild: 'zapfen', text: 'Tannenzapfen in Wachs getaucht: zündet Kamin und Lagerfeuer an und sieht im Korb schön aus.' },
+  { id: 'hundehut', name: 'Bollenhut für Hunde', kat: 'besonderes', preis: 24.9, bild: 'hundehut', text: 'Der berühmte Hut im Hundeformat, für Fotos und Feste. Bitte nur kurz und unter Aufsicht tragen lassen.' },
   { id: 'kuckucksuhr', name: 'Kuckucksuhr', kat: 'handwerk', preis: 189, bild: 'uhr', text: 'Der Klassiker aus dem Schwarzwald, mit geschnitztem Häuschen und Zifferblatt mit römischen Zahlen.' },
   { id: 'magnet', name: 'Magnet mit Logo', kat: 'souvenirs', preis: 6.9, bild: 'magnet', text: 'Runder Kühlschrankmagnet mit dem Hirsch-Logo.' },
   { id: 'postkarten', name: 'Postkarten-Set, 6 Stück', kat: 'souvenirs', preis: 8.9, bild: 'postkarten', text: 'Sechs Karten mit unseren Schwarzwald-Motiven zum Verschicken oder Aufhängen.' },
