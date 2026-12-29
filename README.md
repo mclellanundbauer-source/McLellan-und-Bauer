@@ -42,7 +42,8 @@ Entwurf für den Onlineshop von McLellan & Bauer: Souvenirs, Handwerk und Genuss
 - [x] Entwurf der Datenschutzerklärung
 - [ ] Echte Produkte, Preise und Fotos
 - [x] Telefon und E-Mail
-- [ ] Impressum mit Name und Anschrift
+- [x] Namen im Impressum
+- [ ] Anschrift und Rechtsform im Impressum
 - [ ] AGB, Widerruf und Versandangaben
 - [ ] Rechtstexte prüfen lassen
 - [ ] Shop-Anbieter auswählen

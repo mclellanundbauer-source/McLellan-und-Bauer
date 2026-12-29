@@ -10,7 +10,7 @@ const RECHT = {
   versand: ['Versand und Zahlung', `Im Entwurf sind ${euro(VERSAND.kosten)} Versand innerhalb Deutschlands eingestellt, ab ${euro(VERSAND.freiAb)} Warenwert versandkostenfrei. Lieferzeiten, Lieferländer und Zahlungsarten kommen noch dazu.`],
   widerruf: ['Widerrufsrecht', 'Hier steht später die Widerrufsbelehrung mit Muster-Widerrufsformular.'],
   'vertrag-widerrufen': ['Vertrag widerrufen', 'Hier können Kunden später ihre Bestellung online widerrufen. Die Funktion wird zusammen mit dem Bestellsystem eingerichtet.'],
-  impressum: ['Impressum', 'McLellan &amp; Bauer<br><span class="leer">Name des Inhabers oder Firma mit Rechtsform</span><br><span class="leer">Anschrift folgt noch</span></p><p>E-Mail: <a href="mailto:www.McLellan.und.Bauer@gmail.com">www.McLellan.und.Bauer@gmail.com</a><br>Telefon: <a href="tel:+41779574347">+41 77 957 43 47</a>'],
+  impressum: ['Impressum', 'McLellan &amp; Bauer<br>Steven McLellan und Thimm Bauer<br><span class="leer">Rechtsform ergänzen</span><br><span class="leer">Anschrift folgt noch</span></p><p>E-Mail: <a href="mailto:www.McLellan.und.Bauer@gmail.com">www.McLellan.und.Bauer@gmail.com</a><br>Telefon: <a href="tel:+41779574347">+41 77 957 43 47</a>'],
   agb: ['AGB', 'Hier stehen später die Allgemeinen Geschäftsbedingungen.'],
 };
 const karte = p => `<article class="p"><a href="#p-${p.id}" tabindex="-1" aria-hidden="true"><img src="bilder/${p.bild}.jpg" alt="" loading="lazy"></a><div><h3><a href="#p-${p.id}">${esc(p.name)}</a></h3><p class="preis">${euro(p.preis)}${p.grund ? `<small>${esc(p.grund)}</small>` : ''}</p><button class="knopf" data-rein="${p.id}" aria-label="${esc(p.name)} in den Warenkorb">In den Warenkorb</button></div></article>`;
