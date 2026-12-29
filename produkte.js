@@ -12,6 +12,13 @@ const KATEGORIEN = [
   { id: 'genuss', name: 'Genuss', bild: 'wurst' },
   { id: 'unterwegs', name: 'Kleidung', bild: 'hoodie' },
 ];
+// GESCHENKEFINDER: ids = Produkte, die für diese Gruppe gezeigt werden, in dieser Reihenfolge.
+const FUER = [
+  { id: 'fuer-kinder', name: 'Kinder und Familie', titel: 'Geschenke für Kinder und Familie', bild: 'rucksack', ids: ['steckhirsch', 'tanne', 'rubbelkarte', 'sticker', 'postkarten', 'hundehut'] },
+  { id: 'fuer-jugendliche', name: 'Jugendliche', titel: 'Geschenke für Jugendliche', bild: 'kappe', ids: ['hoodie', 'tshirt', 'sonnenbrille', 'sticker', 'graffitiuhr', 'rubbelkarte'] },
+  { id: 'fuer-erwachsene', name: 'Erwachsene', titel: 'Geschenke für Erwachsene', bild: 'baumstammlautsprecher', ids: ['baumstammlautsprecher', 'graffitiuhr', 'moosbild', 'kerze', 'zapfen', 'luft', 'hoodie'] },
+  { id: 'fuer-grosseltern', name: 'Oma und Opa', titel: 'Geschenke für Oma und Opa', bild: 'tasse', ids: ['kerze', 'moosbild', 'bollenhut', 'postkarten', 'luft', 'magnet', 'tanne'] },
+];
 const PRODUKTE = [
   { id: 'tshirt', name: 'T-Shirt mit Logo', kat: 'unterwegs', preis: 29.9, partner: true, groessen: ['S', 'M', 'L', 'XL', 'XXL'], bild: 'tshirt', text: 'Schwarzes T-Shirt mit dem Logo von McLellan & Bauer.' },
   { id: 'hoodie', name: 'Hoodie mit Logo', kat: 'unterwegs', preis: 59.9, partner: true, groessen: ['S', 'M', 'L', 'XL', 'XXL'], bild: 'hoodie', text: 'Schwarzer Kapuzenpullover mit dem Hirsch-Logo. Das Bild zeigt das Druckmotiv.' },

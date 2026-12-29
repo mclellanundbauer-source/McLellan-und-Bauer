@@ -22,7 +22,10 @@ const karte = p => `<article class="p${p.ausverkauft ? ' weg' : ''}"><a href="#p
 
 function liste() {
   $('filter').innerHTML = [{ id: 'alle', name: 'Alle' }, ...KATEGORIEN].map(k => `<button class="knopf" data-kat="${k.id}" aria-pressed="${k.id === kat}">${esc(k.name)}</button>`).join('');
-  $('alle').innerHTML = PRODUKTE.filter(p => kat === 'alle' || p.kat === kat).map(karte).join('');
+  const f = FUER.find(f => f.id === kat);
+  $('fuer').innerHTML = FUER.map(k => `<button class="knopf" data-kat="${k.id}" aria-pressed="${k.id === kat}">${esc(k.name)}</button>`).join('');
+  $('shoptitel').textContent = f ? f.titel : 'Shop';
+  $('alle').innerHTML = (f ? f.ids.map(produkt).filter(Boolean) : PRODUKTE.filter(p => kat === 'alle' || p.kat === kat)).map(karte).join('');
 }
 function zeige() {
   const h = location.hash.slice(1) || 'start';
@@ -31,6 +34,7 @@ function zeige() {
     const p = produkt(h.slice(2)); v = 'produkt';
     $('detail').innerHTML = `<a class="zurueck" href="#shop">Zurück zum Shop</a><div class="zwei"><div class="rahmen"><img src="bilder/${p.bild}.jpg" alt="${esc(p.name)}">${schild(p)}</div><div><h1>${esc(p.name)}</h1><p>${esc(p.text)}</p>${p.partner ? '<p class="direkt">Wird auf Bestellung gefertigt und vom Hersteller direkt zu dir geliefert. Verkäufer und Ansprechpartner sind wir, McLellan &amp; Bauer.</p>' : ''}${p.ab18 ? '<p class="direkt">Verkauf und Übergabe nur an Personen ab 18 Jahren.</p>' : ''}<p class="preis">${p.anfrage && !p.preis ? 'Preis auf Anfrage' : `${euro(p.preis)}<small>${p.grund ? esc(p.grund) + '. ' : ''}inkl. MwSt., zzgl. <a href="#versand">Versand</a></small>`}</p>${p.groessen ? `<p id="gl">Größe</p><div class="filter" role="group" aria-labelledby="gl">${p.groessen.map(g => `<button class="knopf" data-g="${g}" aria-pressed="${g === 'M'}">${g}</button>`).join('')}</div>` : ''}${p.ausverkauft ? '<button class="knopf" disabled>Ausverkauft</button>' : p.anfrage ? anfrage(p) : `<button class="knopf voll" id="kaufen" data-rein="${p.id}${p.groessen ? '|M' : ''}">In den Warenkorb</button>`}</div></div>`;
   } else if (h.startsWith('shop-') && KATEGORIEN.some(k => k.id === h.slice(5))) { kat = h.slice(5); v = 'shop'; liste(); }
+  else if (FUER.some(f => f.id === h)) { kat = h; v = 'shop'; liste(); }
   else if (h === 'shop') { kat = 'alle'; liste(); }
   else if (RECHT[h]) { v = 'recht'; $('recht').innerHTML = `<h1>${RECHT[h][0]}</h1><p>${RECHT[h][1]}</p><p class="notiz">Platzhalter: vor dem Start durch geprüfte Angaben ersetzen.</p>`; }
   else if (!document.querySelector(`[data-v="${CSS.escape(h)}"]`) || h === 'produkt' || h === 'recht') v = 'start';
@@ -56,7 +60,7 @@ document.addEventListener('click', e => {
   } else if (b.dataset.g) {
     b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
     $('kaufen').dataset.rein = $('kaufen').dataset.rein.split('|')[0] + '|' + b.dataset.g;
-  } else if (b.dataset.kat) { kat = b.dataset.kat; liste(); $('filter').querySelector(`[data-kat="${kat}"]`).focus(); }
+  } else if (b.dataset.kat) { kat = b.dataset.kat; liste(); document.querySelector(`.filter [data-kat="${kat}"]`).focus(); }
   else if (b.dataset.m) {
     const { m, d } = b.dataset; korb[m] = Math.min(99, korb[m] + +d); if (korb[m] < 1) delete korb[m]; zeichneKorb();
     ($('inhalt').querySelector(`[data-m="${m}"][data-d="${d}"]`) || $('zu')).focus();
@@ -67,12 +71,16 @@ $('korbknopf').onclick = () => { zeichneKorb(); $('korb').showModal(); };
 $('zu').onclick = () => $('korb').close();
 $('korb').onclick = e => { if (e.target === $('korb')) $('korb').close(); };
 $('kats').innerHTML = KATEGORIEN.map(k => `<a href="#shop-${k.id}"><img src="bilder/${k.bild}.jpg" alt=""><span>${esc(k.name)}</span></a>`).join('');
+$('fuerwen').innerHTML = FUER.map(k => `<a href="#${k.id}"><img src="bilder/${k.bild}.jpg" alt=""><span>${esc(k.name)}</span></a>`).join('');
 $('auswahl').innerHTML = PRODUKTE.slice(0, 8).map(karte).join('');
 const ALT = ['Regionale Schätze. Echte Geschichten. Einzigartige Momente.', 'Aus eigener Hand mit Herz gemacht, hat McLellan und Bauer Qualität gebracht.', 'Unterwegs im Black Forest, die Tannen stehen dicht, ein echter Geheimtipp weist dir das Licht.', 'Echte Schätze aus der Region, McLellan und Bauer bringen’s auf den Thron!', 'Auf deiner Reise durch den Black Forest Naturpur, suchst du nach der echten regionalen Spur?', 'Suchst du das Besondere, frisch und lokal? Bei McLellan und Bauer hast du die Wahl!', 'Eigenes Handwerk, Geschmack ohne Reue, wir bleiben der Heimat und Qualität treue.', 'Nicht importiert, sondern selbst produziert! Bei McLellan und Bauer wird Qualität garantiert.'];
 $('motive').innerHTML = ALT.map((a, i) => `<img src="bilder/motiv-${i + 1}.jpg" alt="${esc(a)}">`).join('');
 const schieb = d => $('motive').scrollBy({ left: d * $('motive').firstElementChild.offsetWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
 $('zurueck').onclick = () => schieb(-1); $('weiter').onclick = () => schieb(1);
 $('motive').onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); schieb(d); } };
+const gross = an => { document.documentElement.classList.toggle('gross', an); $('gross').setAttribute('aria-pressed', an); };
+try { gross(localStorage.getItem('mb-schrift') === 'gross'); } catch {}
+$('gross').onclick = () => { const an = !document.documentElement.classList.contains('gross'); gross(an); try { an ? localStorage.setItem('mb-schrift', 'gross') : localStorage.removeItem('mb-schrift'); } catch {} };
 addEventListener('hashchange', zeige);
 zeichneKorb(); zeige();
 }

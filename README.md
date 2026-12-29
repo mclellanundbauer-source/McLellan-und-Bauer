@@ -27,9 +27,10 @@ Entwurf für den Onlineshop von McLellan & Bauer: Souvenirs, Handwerk und Genuss
 | Datei oder Ordner | Inhalt |
 |---|---|
 | `index.html` | Seiten und Texte, auch die Datenschutzerklärung |
-| `produkte.js` | Produkte, Preise und Versandkosten |
+| `produkte.js` | Produkte, Preise, Versandkosten und Geschenkefinder |
 | `stil.css` | Farben und Aussehen |
 | `shop.js` | Warenkorb, Technik und Platzhalter für die übrigen Rechtstexte |
+| `spiele.js` | Quizfragen und Kartenpaare-Spiel |
 | `bilder` | Logo, Banner, Werbemotive und Produktbilder |
 | `schrift` | Schriften |
 | `etiketten` | Druckdateien für die Dose „Schwarzwaldluft“ |
@@ -39,6 +40,7 @@ Entwurf für den Onlineshop von McLellan & Bauer: Souvenirs, Handwerk und Genuss
 ## Stand
 
 - [x] Startseite, Shop, Produktseiten und Warenkorb
+- [x] Geschenkefinder nach Alter, Spiele und größere Schrift
 - [x] Hinweis „Shop im Aufbau“
 - [x] Entwurf der Datenschutzerklärung
 - [ ] Echte Produkte, Preise und Fotos
