@@ -5,19 +5,14 @@
 // grund = Grundpreis, Pflicht bei Ware nach Gewicht oder Volumen.
 const KATEGORIEN = [
   { id: 'besonderes', name: 'Außergewöhnliches', bild: 'sonnenbrille' },
-  { id: 'souvenirs', name: 'Souvenirs', bild: 'tasse' },
+  { id: 'souvenirs', name: 'Souvenirs', bild: 'postkarten' },
   { id: 'genuss', name: 'Genuss', bild: 'wurst' },
-  { id: 'unterwegs', name: 'Kleidung und Unterwegs', bild: 'kappe' },
+  { id: 'unterwegs', name: 'Kleidung', bild: 'hoodie' },
 ];
 const PRODUKTE = [
   { id: 'tshirt', name: 'T-Shirt mit Logo', kat: 'unterwegs', preis: 29.9, partner: true, groessen: ['S', 'M', 'L', 'XL', 'XXL'], bild: 'tshirt', text: 'Schwarzes T-Shirt mit dem Logo von McLellan & Bauer.' },
   { id: 'hoodie', name: 'Hoodie mit Logo', kat: 'unterwegs', preis: 59.9, partner: true, groessen: ['S', 'M', 'L', 'XL', 'XXL'], bild: 'hoodie', text: 'Schwarzer Kapuzenpullover mit dem Hirsch-Logo. Das Bild zeigt das Druckmotiv.' },
-  { id: 'hirschtasse', name: 'Tasse Hirsch und Tannen', kat: 'souvenirs', preis: 19.9, partner: true, bild: 'tasse', text: 'Helle Tasse mit dunkelgrünem Tannenwald und Hirsch. Für den ersten Kaffee am Morgen.' },
   { id: 'sticker', name: 'Sticker-Set, 3 Stück', kat: 'souvenirs', preis: 6.9, partner: true, bild: 'sticker', text: 'Drei runde Aufkleber mit dem Hirsch-Logo, zum Beispiel für Laptop, Auto oder Rucksack.' },
-  { id: 'kappe', name: 'Kappe mit Logo', kat: 'unterwegs', preis: 29.9, partner: true, bild: 'kappe', text: 'Schwarze Kappe mit Logo auf der Rückseite.' },
-  { id: 'tragetasche', name: 'Stofftasche mit Logo', kat: 'souvenirs', preis: 19.9, partner: true, bild: 'tasche', text: 'Helle Stofftasche mit dem Logo von McLellan & Bauer.' },
-  { id: 'hirschbecher', name: 'Becher Hirsch, dunkelgrün', kat: 'unterwegs', preis: 24.9, partner: true, bild: 'emaille', text: 'Dunkelgrüner Becher mit hellem Hirschkopf für Hütte und Lagerfeuer.' },
-  { id: 'trinkflasche', name: 'Trinkflasche Hirsch', kat: 'unterwegs', preis: 34.9, partner: true, bild: 'flasche', text: 'Dunkelgrüne Flasche mit Hirschkopf für Wanderung, Arbeit und Ausflug.' },
   { id: 'sonnenbrille', name: 'Hirsch-Sonnenbrille', kat: 'besonderes', preis: 24.9, bild: 'sonnenbrille', text: 'Schwarze Brille mit grün verspiegelten Gläsern, wie sie unser Hirsch im Logo trägt. Das Bild zeigt das Vorbild.' },
   { id: 'luft', name: 'Schwarzwaldluft in der Dose', kat: 'besonderes', preis: 12.9, bild: 'luft', text: 'Eine verschlossene Dose voller Waldluft. Kein Nutzen, viel Heimweh: ein Scherzgeschenk für alle, die weggezogen sind. Das Bild zeigt unseren Entwurf.' },
   { id: 'graffitiuhr', name: 'Neon-Kuckucksuhr', kat: 'besonderes', preis: 149, bild: 'graffitiuhr', text: 'Tradition trifft Straßenkunst: Kuckucksuhr in Schwarz mit neongrünen Pinselstrichen.' },
