@@ -36,6 +36,7 @@ nav{display:flex;margin-left:auto}nav a{color:#fff;text-decoration:none;font-wei
 .preis{font-weight:700;font-size:21px;margin:auto 0 0}.preis small{display:block;font-weight:400;font-size:14px;color:var(--leise)}
 .direkt{margin:0;font-size:15px;line-height:1.35;color:var(--neon)}#detail .direkt{font-size:17px;line-height:1.5;margin-bottom:16px}
 .knopf:disabled{border-color:var(--holz);color:var(--holz);background:none;cursor:not-allowed}.weg img{filter:grayscale(.8) brightness(.8)}
+.kontaktzeile{margin-top:20px;overflow-wrap:anywhere}
 .klein{font-size:15px;color:var(--leise)}
 .gruen{background:var(--neon);color:var(--dunkel)}
 .pfeil{width:44px;height:44px;border-radius:50%;border:2px solid currentColor;background:none;font-size:24px;line-height:1;margin-left:8px}
